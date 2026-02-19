@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 96%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 187 80% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 18% 92%;
+    --secondary-foreground: 222 30% 30%;
+
+    --muted: 210 18% 92%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 187 40% 90%;
+    --accent-foreground: 187 80% 30%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 85%;
+    --input: 214 20% 85%;
+    --ring: 187 80% 40%;
+
+    --radius: 0.5rem;
+
+    --risk-green: 152 69% 36%;
+    --risk-green-foreground: 152 69% 95%;
+    --risk-yellow: 38 92% 44%;
+    --risk-yellow-foreground: 38 92% 10%;
+    --risk-red: 0 72% 51%;
+    --risk-red-foreground: 0 0% 100%;
+
+    --chart-1: 187 80% 40%;
+    --chart-2: 152 69% 36%;
+    --chart-3: 38 92% 44%;
+    --chart-4: 280 65% 50%;
+    --chart-5: 0 72% 51%;
+    --chart-6: 210 70% 50%;
+
+    --surface-elevated: 210 18% 98%;
+    --surface-overlay: 210 18% 95%;
+
+    --sidebar-background: 210 20% 98%;
+    --sidebar-foreground: 222 30% 40%;
+    --sidebar-primary: 187 80% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 18% 93%;
+    --sidebar-accent-foreground: 187 80% 30%;
+    --sidebar-border: 214 20% 90%;
+    --sidebar-ring: 187 80% 40%;
+
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 20% 92%;
+
+    --card: 222 41% 9%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 222 41% 9%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 187 80% 48%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 210 20% 82%;
+
+    --muted: 222 30% 14%;
+    --muted-foreground: 215 16% 52%;
+
+    --accent: 187 60% 20%;
+    --accent-foreground: 187 80% 70%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 30% 16%;
+    --input: 222 30% 16%;
+    --ring: 187 80% 48%;
+
+    --risk-green: 152 69% 45%;
+    --risk-green-foreground: 152 69% 95%;
+    --risk-yellow: 38 92% 50%;
+    --risk-yellow-foreground: 38 92% 10%;
+    --risk-red: 0 72% 51%;
+    --risk-red-foreground: 0 0% 100%;
+
+    --chart-1: 187 80% 48%;
+    --chart-2: 152 69% 45%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 280 65% 55%;
+    --chart-5: 0 72% 51%;
+    --chart-6: 210 70% 55%;
+
+    --surface-elevated: 222 38% 12%;
+    --surface-overlay: 222 35% 15%;
+
+    --sidebar-background: 222 47% 5%;
+    --sidebar-foreground: 210 20% 72%;
+    --sidebar-primary: 187 80% 48%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 222 30% 12%;
+    --sidebar-accent-foreground: 187 80% 70%;
+    --sidebar-border: 222 30% 12%;
+    --sidebar-ring: 187 80% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Data typography */
+  .font-data {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  /* Risk badge styles */
+  .risk-green {
+    background: hsl(var(--risk-green) / 0.15);
+    color: hsl(var(--risk-green));
+    border: 1px solid hsl(var(--risk-green) / 0.3);
+  }
+
+  .risk-yellow {
+    background: hsl(var(--risk-yellow) / 0.15);
+    color: hsl(var(--risk-yellow));
+    border: 1px solid hsl(var(--risk-yellow) / 0.3);
+  }
+
+  .risk-red {
+    background: hsl(var(--risk-red) / 0.15);
+    color: hsl(var(--risk-red));
+    border: 1px solid hsl(var(--risk-red) / 0.3);
+  }
+
+  /* Glow effects */
+  .glow-green {
+    box-shadow: 0 0 20px hsl(var(--risk-green) / 0.2), 0 0 40px hsl(var(--risk-green) / 0.1);
+  }
+
+  .glow-yellow {
+    box-shadow: 0 0 20px hsl(var(--risk-yellow) / 0.2), 0 0 40px hsl(var(--risk-yellow) / 0.1);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 20px hsl(var(--risk-red) / 0.2), 0 0 40px hsl(var(--risk-red) / 0.1);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.15), 0 0 40px hsl(var(--primary) / 0.05);
+  }
+
+  /* Animated pulse for critical items */
+  @keyframes pulse-risk {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  .animate-pulse-risk {
+    animation: pulse-risk 2s ease-in-out infinite;
+  }
+}
